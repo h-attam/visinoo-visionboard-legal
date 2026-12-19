@@ -11,7 +11,7 @@
       navKvkk: 'Data Protection (KVKK / GDPR)',
       navSubscription: 'Subscriptions',
       hubBadge: 'Local & Private · Zero Accounts',
-      hubTitle: 'Visinoo Legal Center',
+      hubTitle: 'Visinoo',
       hubDesc:
         'Everything about how Visinoo protects your privacy, keeps your vision boards solely on your device, and handles optional Visinoo Pro subscriptions.',
       readMore: 'Read document →',
@@ -29,7 +29,7 @@
       navKvkk: 'KVKK Aydınlatma Metni',
       navSubscription: 'Abonelik Koşulları',
       hubBadge: 'Yerel & Gizli · Hesap Gerektirmez',
-      hubTitle: 'Visinoo Yasal Merkezi',
+      hubTitle: 'Visinoo',
       hubDesc:
         'Visinoo’nun gizliliğini nasıl koruduğu, vizyon panolarını yalnızca cihazında nasıl sakladığı ve isteğe bağlı Visinoo Pro aboneliklerinin tüm koşulları.',
       readMore: 'Metni incele →',
