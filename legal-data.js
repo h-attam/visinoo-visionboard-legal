@@ -697,7 +697,7 @@
         makeStoreBtn(APP_STORE_URL, ui.appStoreSmall, ui.appStoreName, appleIcon, false)
       );
       storeRow.appendChild(
-        makeStoreBtn(GOOGLE_PLAY_URL, ui.googlePlaySmall, ui.googlePlayName, playIcon, true)
+        makeStoreBtn(GOOGLE_PLAY_URL, ui.googlePlaySmall, ui.googlePlayName, playIcon, false)
       );
       hero.appendChild(storeRow);
 
