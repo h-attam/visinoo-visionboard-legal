@@ -254,6 +254,147 @@ button:focus-visible {
   text-wrap: pretty;
 }
 
+.hero-tagline {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(18px, 2.5vw, 22px);
+  font-weight: 500;
+  color: var(--on-surface);
+}
+
+/* Store Download Buttons */
+.store-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.store-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  min-width: 176px;
+  background-color: var(--primary);
+  color: var(--on-primary);
+  border: 1px solid var(--primary);
+  border-radius: 2px;
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms ease-out, border-color 120ms ease-out;
+}
+
+.store-btn:hover {
+  background-color: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.store-btn-secondary {
+  background-color: var(--surface-card);
+  color: var(--on-surface);
+  border: 1px solid var(--outline-strong);
+}
+
+.store-btn-secondary:hover {
+  background-color: var(--surface-muted);
+  border-color: var(--on-surface);
+}
+
+.store-btn svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.store-btn-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.store-btn-small {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.store-btn-name {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.1px;
+}
+
+.store-note {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--on-surface-muted);
+}
+
+/* Landing Features & Legal Strip */
+.section-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.section-kicker {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--on-surface-muted);
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 640px) {
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.feature-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--outline);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.feature-swatch {
+  width: 24px;
+  height: 8px;
+  border: 1px solid var(--outline);
+}
+
+.feature-card h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.feature-card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--on-surface-muted);
+}
+
 .badge {
   display: inline-flex;
   align-items: center;

@@ -1,19 +1,52 @@
 (function () {
   const CONTACT_EMAIL = 'madebycodelab@gmail.com';
   const STORAGE_KEY = 'visinoo_legal_lang';
+  // Mağaza linkleri yayına çıkınca buradaki URL'leri güncellemen yeterli:
+  const APP_STORE_URL = '';
+  const GOOGLE_PLAY_URL = '';
 
   const UI = {
     en: {
-      brandSub: 'Legal & Privacy',
-      navHome: 'Overview',
+      brandSub: 'Vision Board App',
+      navHome: 'Home',
       navPrivacy: 'Privacy Policy',
       navTerms: 'Terms of Use',
       navKvkk: 'Data Protection (KVKK / GDPR)',
       navSubscription: 'Subscriptions',
       hubBadge: 'Local & Private · Zero Accounts',
       hubTitle: 'Visinoo',
+      hubTagline: 'Make your dreams visible.',
       hubDesc:
-        'Everything about how Visinoo protects your privacy, keeps your vision boards solely on your device, and handles optional Visinoo Pro subscriptions.',
+        'Bring your dreams, photos, notes, and small keepsakes together on a calm, editorial canvas — stored 100% on your device with no accounts or ads.',
+      appStoreSmall: 'Download on the',
+      appStoreName: 'App Store',
+      googlePlaySmall: 'Get it on',
+      googlePlayName: 'Google Play',
+      storeComingSoon: 'Coming soon to App Store & Google Play.',
+      featuresKicker: 'Why Visinoo',
+      features: [
+        {
+          swatch: '#DCE6DB',
+          title: '100% Local & Private',
+          body: 'No sign-up, password, or cloud tracking. Your boards and photos stay exclusively on your device.',
+        },
+        {
+          swatch: '#E09075',
+          title: 'Tactile Scrapbook Canvas',
+          body: 'Combine polaroids, 35mm film frames, washi tapes, push pins, pastel notes, and 25+ editorial stickers.',
+        },
+        {
+          swatch: '#F7ECC8',
+          title: 'Wallpapers & Print Exports',
+          body: 'Design in true 9:16, 3:4, or 1:1 ratios and save high-resolution boards ready for your lock screen or wall.',
+        },
+        {
+          swatch: '#F5D9DE',
+          title: 'Calm & Distraction-Free',
+          body: 'Paper-inspired flat light mode with serif typography, dotted/grid paper textures, and offline support.',
+        },
+      ],
+      legalKicker: 'Legal & Privacy Documents',
       readMore: 'Read document →',
       lastUpdated: 'Last updated',
       contactTitle: 'Questions or Support?',
@@ -22,16 +55,46 @@
       footerCopy: '© 2026 Visinoo. Local-first vision boards.',
     },
     tr: {
-      brandSub: 'Yasal & Gizlilik',
-      navHome: 'Genel Bakış',
+      brandSub: 'Vizyon Panosu Uygulaması',
+      navHome: 'Ana Sayfa',
       navPrivacy: 'Gizlilik Politikası',
       navTerms: 'Kullanım Koşulları',
       navKvkk: 'KVKK Aydınlatma Metni',
       navSubscription: 'Abonelik Koşulları',
       hubBadge: 'Yerel & Gizli · Hesap Gerektirmez',
       hubTitle: 'Visinoo',
+      hubTagline: 'Hayallerini görünür kıl.',
       hubDesc:
-        'Visinoo’nun gizliliğini nasıl koruduğu, vizyon panolarını yalnızca cihazında nasıl sakladığı ve isteğe bağlı Visinoo Pro aboneliklerinin tüm koşulları.',
+        'Hayallerini, fotoğraflarını, notlarını ve küçük hatıralarını sakin bir editoryal tuvalde bir araya getir — hesap, bulut veya reklam olmadan tamamen kendi cihazında.',
+      appStoreSmall: "App Store'dan",
+      appStoreName: 'İndir',
+      googlePlaySmall: "Google Play'den",
+      googlePlayName: 'Edin',
+      storeComingSoon: "Çok yakında App Store ve Google Play'de.",
+      featuresKicker: 'Neden Visinoo?',
+      features: [
+        {
+          swatch: '#DCE6DB',
+          title: '%100 Yerel ve Gizli',
+          body: 'Kayıt, şifre veya bulut takibi yok. Tüm panoların ve fotoğrafların yalnızca kendi cihazında saklanır.',
+        },
+        {
+          swatch: '#E09075',
+          title: 'Scrapbook Tuval Deneyimi',
+          body: 'Polaroid ve 35mm film çerçeveleri, washi bantlar, raptiyeler, pastel notlar ve 25+ editoryal çıkartma.',
+        },
+        {
+          swatch: '#F7ECC8',
+          title: 'Duvar Kâğıdı & Baskı Çıktısı',
+          body: 'Gerçek 9:16, 3:4 veya 1:1 oranlarında tasarla; yüksek çözünürlükle cihazına kaydet veya paylaş.',
+        },
+        {
+          swatch: '#F5D9DE',
+          title: 'Sakin ve Gürültüsüz',
+          body: 'Kâğıt dokulu sade tasarım, noktalı/kareli defter zeminleri ve internetsiz tam kullanım.',
+        },
+      ],
+      legalKicker: 'Yasal Belgeler & Gizlilik',
       readMore: 'Metni incele →',
       lastUpdated: 'Son güncelleme',
       contactTitle: 'Soruların veya Destek Talebin mi Var?',
@@ -582,7 +645,7 @@
     main.innerHTML = '';
 
     if (pageType === 'hub') {
-      document.title = 'Visinoo — ' + ui.hubTitle;
+      document.title = 'Visinoo — ' + ui.hubTagline;
 
       const hero = el('section', 'hero-card');
       const logoFrame = el('div', 'hero-logo-frame');
@@ -594,8 +657,79 @@
       hero.appendChild(logoFrame);
       hero.appendChild(el('span', 'badge', ui.hubBadge));
       hero.appendChild(el('h1', 'hero-title', ui.hubTitle));
+      hero.appendChild(el('p', 'hero-tagline', ui.hubTagline));
       hero.appendChild(el('p', 'hero-desc', ui.hubDesc));
+
+      // Store Download Buttons (App Store & Google Play)
+      const storeRow = el('div', 'store-actions');
+
+      const appleIcon =
+        '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/></svg>';
+      const playIcon =
+        '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .61-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg>';
+
+      const makeStoreBtn = (url, smallText, nameText, iconSvg, secondary) => {
+        const btn = document.createElement('a');
+        btn.className = secondary ? 'store-btn store-btn-secondary' : 'store-btn';
+        btn.href = url || '#support';
+        if (url) {
+          btn.target = '_blank';
+          btn.rel = 'noopener noreferrer';
+        } else {
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const note = document.getElementById('store-status-note');
+            if (note) {
+              note.style.color = '#3D4F40';
+              note.style.fontWeight = '600';
+            }
+          });
+        }
+        btn.innerHTML = iconSvg;
+        const txt = el('span', 'store-btn-text');
+        txt.appendChild(el('span', 'store-btn-small', smallText));
+        txt.appendChild(el('span', 'store-btn-name', nameText));
+        btn.appendChild(txt);
+        return btn;
+      };
+
+      storeRow.appendChild(
+        makeStoreBtn(APP_STORE_URL, ui.appStoreSmall, ui.appStoreName, appleIcon, false)
+      );
+      storeRow.appendChild(
+        makeStoreBtn(GOOGLE_PLAY_URL, ui.googlePlaySmall, ui.googlePlayName, playIcon, true)
+      );
+      hero.appendChild(storeRow);
+
+      if (!APP_STORE_URL && !GOOGLE_PLAY_URL) {
+        const note = el('p', 'store-note', ui.storeComingSoon);
+        note.id = 'store-status-note';
+        hero.appendChild(note);
+      }
+
       main.appendChild(hero);
+
+      // App Features Section
+      const featHeader = el('div', 'section-heading-row');
+      featHeader.appendChild(el('p', 'section-kicker', ui.featuresKicker));
+      main.appendChild(featHeader);
+
+      const featGrid = el('section', 'feature-grid');
+      ui.features.forEach((f) => {
+        const card = el('article', 'feature-card');
+        const sw = el('span', 'feature-swatch');
+        sw.style.backgroundColor = f.swatch;
+        card.appendChild(sw);
+        card.appendChild(el('h2', '', f.title));
+        card.appendChild(el('p', '', f.body));
+        featGrid.appendChild(card);
+      });
+      main.appendChild(featGrid);
+
+      // Legal Documents Section
+      const legalHeader = el('div', 'section-heading-row');
+      legalHeader.appendChild(el('p', 'section-kicker', ui.legalKicker));
+      main.appendChild(legalHeader);
 
       const grid = el('section', 'hub-grid');
       ['privacy', 'terms', 'kvkk', 'subscription'].forEach((key) => {
