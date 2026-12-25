@@ -604,7 +604,22 @@
   function el(tag, className, text) {
     const node = document.createElement(tag);
     if (className) node.className = className;
-    if (text !== undefined) node.textContent = text;
+    if (text !== undefined) {
+      if ((tag === 'h1' || tag === 'h2') && text.includes('&')) {
+        const parts = text.split('&');
+        parts.forEach((part, idx) => {
+          node.appendChild(document.createTextNode(part));
+          if (idx < parts.length - 1) {
+            const amp = document.createElement('span');
+            amp.className = 'amp';
+            amp.textContent = '&';
+            node.appendChild(amp);
+          }
+        });
+      } else {
+        node.textContent = text;
+      }
+    }
     return node;
   }
 
