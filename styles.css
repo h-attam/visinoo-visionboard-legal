@@ -222,11 +222,12 @@ button:focus-visible {
 }
 
 .hero-logo-frame {
-  width: 168px;
-  height: 168px;
+  width: 240px;
+  height: 240px;
+  max-width: 100%;
   background-color: var(--surface);
   border: 1px solid var(--outline);
-  padding: 8px;
+  padding: 10px;
 }
 
 .hero-logo-frame img {
